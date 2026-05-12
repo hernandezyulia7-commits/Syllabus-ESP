@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus EAMO - UNAD 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: conic-gradient(#2563eb var(--progress), #e2e8f0 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-inner {
+            width: 58px;
+            height: 58px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="hero-gradient text-white py-10 px-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
+            <i class="fas fa-ship text-9xl"></i>
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">UNAD</span>
+                        <span class="bg-slate-700 text-slate-200 px-3 py-1 rounded text-xs font-medium">Syllabus 2026</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-bold leading-tight">English for Aviation and Maritime Operations (EAMO)</h1>
+                    <p class="text-lg text-blue-200 mt-2 font-medium">English for Specific Purposes (ESP) – Occupational Purposes (EOP)</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <p class="text-blue-300 text-xs uppercase font-bold mb-1">Duration</p>
+                    <p class="font-semibold">12 Weeks (60h)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <p class="text-blue-300 text-xs uppercase font-bold mb-1">Level</p>
+                    <p class="font-semibold">A2+ / B1 – B2 (CEFR)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <p class="text-blue-300 text-xs uppercase font-bold mb-1">Modality</p>
+                    <p class="font-semibold">Blended</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <p class="text-blue-300 text-xs uppercase font-bold mb-1">Intensity</p>
+                    <p class="font-semibold">5 hours per week</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Nav -->
+    <nav class="sticky top-0 bg-white shadow-md z-50 border-b overflow-x-auto">
+        <div class="max-w-6xl mx-auto flex">
+            <button onclick="showTab('rationale')" class="nav-btn px-6 py-5 text-sm font-bold uppercase tracking-widest text-blue-700 border-b-4 border-blue-700 transition-all">1. Rationale & Profile</button>
+            <button onclick="showTab('objectives')" class="nav-btn px-6 py-5 text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-blue-700 transition-all">2. Objectives & Syllabus Type</button>
+            <button onclick="showTab('content')" class="nav-btn px-6 py-5 text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-blue-700 transition-all">3. Course Content</button>
+            <button onclick="showTab('methodology')" class="nav-btn px-6 py-5 text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-blue-700 transition-all">4. Methodology & Resources</button>
+            <button onclick="showTab('assessment')" class="nav-btn px-6 py-5 text-sm font-bold uppercase tracking-widest text-slate-500 hover:text-blue-700 transition-all">5. Assessment</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 md:py-12">
+        
+        <!-- Tab 1: Rationale & Learner Profile -->
+        <section id="rationale" class="tab-content active">
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+                            <span class="w-10 h-10 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-file-alt"></i></span>
+                            1. Rationale (Justificación)
+                        </h2>
+                        <div class="prose prose-slate text-slate-600 leading-relaxed space-y-4">
+                            <p>The ability to communicate effectively in English is critical for safety in aviation and maritime operations. According to <strong>ICAO and IMO standards</strong>, language deficiencies can lead to serious misunderstandings with potentially dangerous consequences.</p>
+                            <p>This course is designed to meet the real professional needs of pilots, air traffic controllers, deck officers, marine engineers, and port personnel. It focuses on developing both linguistic accuracy and effective communication in high-stakes environments.</p>
+                            <p class="italic p-4 bg-slate-50 border-l-4 border-blue-600 rounded">"Following Breen (2001), this syllabus adopts a hybrid approach, combining a clear product syllabus (specific objectives and content) with process-oriented elements that allow flexibility, task authenticity, and learner-centered negotiation."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+                            <span class="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-users"></i></span>
+                            2. Learner Profile
+                        </h2>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="font-bold text-slate-800 mb-2">Target learners:</p>
+                                <p class="text-slate-600">Adults aged 20–48 with technical or professional training in aviation or maritime fields. Current English level: A2 to B1 (general English). Most learners have limited experience using English in specific professional contexts.</p>
+                            </div>
+                            
+                            <div class="bg-indigo-50/50 p-6 rounded-xl border border-indigo-100">
+                                <p class="font-bold text-indigo-900 mb-4">Main Needs Identified:</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-indigo-600 mt-1 mr-3"></i>
+                                        <span class="text-sm text-slate-700 leading-tight italic font-medium">Mastery of ICAO standard phraseology and IMO SMCP (Standard Marine Communication Phrases)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-indigo-600 mt-1 mr-3"></i>
+                                        <span class="text-sm text-slate-700 leading-tight italic font-medium">Improved listening comprehension of international accents</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-indigo-600 mt-1 mr-3"></i>
+                                        <span class="text-sm text-slate-700 leading-tight italic font-medium">Clear and effective speaking, especially under pressure</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-indigo-600 mt-1 mr-3"></i>
+                                        <span class="text-sm text-slate-700 leading-tight italic font-medium">Ability to read technical manuals and write professional reports</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-indigo-600 mt-1 mr-3"></i>
+                                        <span class="text-sm text-slate-700 leading-tight italic font-medium">Effective communication in multicultural teams</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Objectives & Syllabus Type -->
+        <section id="objectives" class="tab-content">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+                        <span class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-bullseye"></i></span>
+                        3. Course Objectives
+                    </h2>
+                    <div class="mb-6 pb-6 border-b">
+                        <h3 class="font-bold text-emerald-800 text-sm uppercase tracking-wider mb-2">General Objective</h3>
+                        <p class="text-slate-700 font-medium">To develop the communicative competence required for aviation and maritime professionals to operate safely and efficiently in English.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-emerald-800 text-sm uppercase tracking-wider mb-4">Specific Learning Outcomes</h3>
+                        <p class="text-xs text-slate-500 mb-4 italic">By the end of the course, participants will be able to:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">01</span>
+                                <span class="text-sm text-slate-700">Use ICAO and IMO standard phraseology accurately in routine and non-routine situations.</span>
+                            </li>
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">02</span>
+                                <span class="text-sm text-slate-700">Handle radiotelephony communications with clarity and confidence.</span>
+                            </li>
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">03</span>
+                                <span class="text-sm text-slate-700">Understand and relay technical, meteorological, and safety information.</span>
+                            </li>
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">04</span>
+                                <span class="text-sm text-slate-700">Read and interpret technical documents, checklists, and safety bulletins.</span>
+                            </li>
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">05</span>
+                                <span class="text-sm text-slate-700">Write clear incident reports, log entries, and professional emails.</span>
+                            </li>
+                            <li class="flex items-start p-3 bg-slate-50 rounded-lg">
+                                <span class="text-emerald-600 font-bold mr-3">06</span>
+                                <span class="text-sm text-slate-700">Participate effectively in briefings, debriefings, and emergency simulations.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-xl self-start">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="w-10 h-10 bg-slate-700 text-slate-200 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-layer-group"></i></span>
+                        4. Syllabus Type
+                    </h2>
+                    <div class="prose prose-invert space-y-4">
+                        <p class="text-lg leading-relaxed text-slate-300">
+                            This is a <strong>task-based and thematic syllabus</strong> <span class="text-slate-500 text-sm">(Breen, 2001; Hutchinson & Waters, 1987)</span>.
+                        </p>
+                        <p class="bg-white/5 p-6 rounded-xl border border-white/10 text-slate-200">
+                            Language skills, grammar, and vocabulary are developed through <strong>authentic professional tasks</strong> and real-world scenarios relevant to aviation and maritime contexts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Content Table -->
+        <section id="content" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <h2 class="text-2xl font-bold text-slate-900">5. Course Content</h2>
+                    <span class="bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-xs font-bold">12-WEEK ACADEMIC CALENDAR</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-white uppercase text-[10px] tracking-[0.2em]">
+                                <th class="p-5 font-bold border-r border-slate-700 text-center">Week</th>
+                                <th class="p-5 font-bold border-r border-slate-700">Unit</th>
+                                <th class="p-5 font-bold border-r border-slate-700">Topics & Functions</th>
+                                <th class="p-5 font-bold border-r border-slate-700">Language Focus</th>
+                                <th class="p-5 font-bold border-r border-slate-700 text-center">Skills</th>
+                                <th class="p-5 font-bold">Key Tasks & Activities</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <!-- Week 1-2 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 font-bold text-blue-600 bg-slate-50/50 text-center">1-2</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">1. Foundations of Aviation and Maritime English</td>
+                                <td class="p-5 text-xs leading-relaxed">ICAO Phonetic Alphabet, numbers, times, altitudes, positions, professional introductions</td>
+                                <td class="p-5 text-xs italic">Technical vocabulary, pronunciation, prepositions of movement</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-[10px] font-bold">Listening / Speaking</span></td>
+                                <td class="p-5 text-xs">Alphabet drills, spelling practice, role-play introductions</td>
+                            </tr>
+                            <!-- Week 3-4 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 font-bold text-blue-600 bg-slate-50/50 text-center">3-4</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">2. Radiotelephony and Standard Phraseology</td>
+                                <td class="p-5 text-xs leading-relaxed">Ground operations, takeoff, en-route, approach, landing, bridge and port communications</td>
+                                <td class="p-5 text-xs italic">Standard phrases, readback/hearback procedures</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-[10px] font-bold">Listening / Speaking</span></td>
+                                <td class="p-5 text-xs">Real ATC and VTS recordings, structured practice and freer simulation</td>
+                            </tr>
+                            <!-- Week 5-6 -->
+                            <tr class="hover:bg-red-50/30 transition-colors">
+                                <td class="p-5 font-bold text-red-600 bg-red-50/50 text-center">5-6</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">3. Safety and Emergency Procedures</td>
+                                <td class="p-5 text-xs leading-relaxed font-semibold text-red-800">Mayday, Pan-Pan, urgency messages, evacuation, fire, medical emergencies, abandon ship</td>
+                                <td class="p-5 text-xs italic">Modal verbs, conditionals, emergency language</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-red-100 text-red-600 rounded text-[10px] font-bold uppercase">All Skills</span></td>
+                                <td class="p-5 text-xs">Emergency simulations and role-plays</td>
+                            </tr>
+                            <!-- Week 7 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 font-bold text-blue-600 bg-slate-50/50 text-center">7</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">4. Technical Descriptions</td>
+                                <td class="p-5 text-xs leading-relaxed">Aircraft and vessel systems, parts and functions</td>
+                                <td class="p-5 text-xs italic">Passive voice, describing processes and systems</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-[10px] font-bold">Reading / Speaking</span></td>
+                                <td class="p-5 text-xs">Diagram description, technical presentations</td>
+                            </tr>
+                            <!-- Week 8-9 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 font-bold text-blue-600 bg-slate-50/50 text-center">8-9</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">5. Written Communication</td>
+                                <td class="p-5 text-xs leading-relaxed">Incident/accident reports, logbook entries, professional emails</td>
+                                <td class="p-5 text-xs italic">Formal register, connectors, reported speech</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-orange-50 text-orange-600 rounded text-[10px] font-bold">Writing</span></td>
+                                <td class="p-5 text-xs">Analysis of real reports and guided writing tasks</td>
+                            </tr>
+                            <!-- Week 10 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 font-bold text-blue-600 bg-slate-50/50 text-center">10</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">6. Human Factors and CRM</td>
+                                <td class="p-5 text-xs leading-relaxed">CRM, intercultural communication, briefings and debriefings</td>
+                                <td class="p-5 text-xs italic">Discourse markers, soft skills</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-[10px] font-bold">Listening / Speaking</span></td>
+                                <td class="p-5 text-xs">Case studies (e.g., Tenerife disaster, Costa Concordia) and team simulations</td>
+                            </tr>
+                            <!-- Week 11-12 -->
+                            <tr class="hover:bg-blue-50 transition-colors bg-blue-50/20">
+                                <td class="p-5 font-bold text-blue-800 bg-blue-100/50 text-center">11-12</td>
+                                <td class="p-5 font-bold text-slate-900 text-sm">7. Integrated Simulations and Assessment</td>
+                                <td class="p-5 text-xs leading-relaxed">Complex real-life scenarios</td>
+                                <td class="p-5 text-xs italic font-bold">Review and consolidation of all skills</td>
+                                <td class="p-5 text-center"><span class="px-2 py-1 bg-blue-600 text-white rounded text-[10px] font-bold uppercase">All Skills</span></td>
+                                <td class="p-5 text-xs font-semibold">Full-scale simulations, final project and evaluation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Methodology & Resources -->
+        <section id="methodology" class="tab-content">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+                        <span class="w-10 h-10 bg-orange-100 text-orange-700 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-lightbulb"></i></span>
+                        6. Methodology
+                    </h2>
+                    <div class="prose prose-slate space-y-4">
+                        <p class="text-slate-600 leading-relaxed">
+                            The course follows a <strong>Task-Based Learning</strong> approach with strong emphasis on <strong>authentic materials</strong> and communicative practice. 
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Role-plays and simulations</strong> are central, as they replicate real professional situations. Classes combine controlled practice (accuracy) with freer communicative activities (fluency), always keeping safety and clarity as priorities.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10 grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-orange-50 rounded-xl border border-orange-100 text-center">
+                            <p class="text-orange-800 font-bold text-lg">Authentic</p>
+                            <p class="text-[10px] text-orange-600 uppercase font-bold tracking-widest">Materials Focus</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 text-center">
+                            <p class="text-blue-800 font-bold text-lg">Simulation</p>
+                            <p class="text-[10px] text-blue-600 uppercase font-bold tracking-widest">Based Learning</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 text-slate-200 p-8 rounded-2xl shadow-sm">
+                    <h2 class="text-2xl font-bold mb-6 text-white flex items-center">
+                        <span class="w-10 h-10 bg-slate-700 text-slate-200 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-folder-open"></i></span>
+                        7. Materials and Resources
+                    </h2>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Authentic Materials:</p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start"><i class="fas fa-file-pdf mr-3 text-red-400 mt-1"></i> ICAO Doc 9835 – Implementation Manual</li>
+                                <li class="flex items-start"><i class="fas fa-anchor mr-3 text-blue-400 mt-1"></i> IMO Standard Marine Communication Phrases (SMCP)</li>
+                                <li class="flex items-start"><i class="fas fa-volume-up mr-3 text-emerald-400 mt-1"></i> Real ATC and VTS recordings</li>
+                                <li class="flex items-start"><i class="fas fa-search-minus mr-3 text-orange-400 mt-1"></i> Accident investigation reports (NTSB, AAIB, MAIB)</li>
+                                <li class="flex items-start"><i class="fas fa-tools mr-3 text-slate-400 mt-1"></i> Technical manuals and checklists</li>
+                            </ul>
+                        </div>
+                        <div class="pt-6 border-t border-slate-700">
+                            <p class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Recommended Resources:</p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start"><i class="fas fa-book mr-3 text-slate-400 mt-1"></i> Aviation English (Macmillan)</li>
+                                <li class="flex items-start"><i class="fas fa-globe mr-3 text-slate-400 mt-1"></i> Online platforms: LiveATC, MarineTraffic</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: Assessment -->
+        <section id="assessment" class="tab-content">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-slate-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900">8. Assessment Scheme</h2>
+                        <p class="text-slate-500 mt-2">Weight components and evaluation criteria</p>
+                    </div>
+                    <div class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold text-sm">
+                        Min. Passing Score: 70%
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
+                    <div class="flex flex-col items-center group">
+                        <div class="progress-circle" style="--progress: 90deg">
+                            <div class="progress-inner group-hover:scale-110 transition-transform">25%</div>
+                        </div>
+                        <p class="text-xs mt-4 font-bold text-center text-slate-800">Participation & role-plays</p>
+                        <span class="text-[9px] text-blue-500 uppercase font-bold mt-1">Formative</span>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="progress-circle" style="--progress: 72deg">
+                            <div class="progress-inner group-hover:scale-110 transition-transform">20%</div>
+                        </div>
+                        <p class="text-xs mt-4 font-bold text-center text-slate-800">Mid-term Oral (Radiotelephony)</p>
+                        <span class="text-[9px] text-red-500 uppercase font-bold mt-1">Summative</span>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="progress-circle" style="--progress: 72deg">
+                            <div class="progress-inner group-hover:scale-110 transition-transform">20%</div>
+                        </div>
+                        <p class="text-xs mt-4 font-bold text-center text-slate-800">Written assignments (Reports)</p>
+                        <span class="text-[9px] text-red-500 uppercase font-bold mt-1">Summative</span>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="progress-circle" style="--progress: 90deg">
+                            <div class="progress-inner group-hover:scale-110 transition-transform">25%</div>
+                        </div>
+                        <p class="text-xs mt-4 font-bold text-center text-slate-800">Final Simulation + Oral Exam</p>
+                        <span class="text-[9px] text-red-500 uppercase font-bold mt-1">Summative</span>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="progress-circle" style="--progress: 36deg">
+                            <div class="progress-inner group-hover:scale-110 transition-transform">10%</div>
+                        </div>
+                        <p class="text-xs mt-4 font-bold text-center text-slate-800">Portfolio & Self-reflection</p>
+                        <span class="text-[9px] text-blue-500 uppercase font-bold mt-1">Formative</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-slate-900 mb-4 flex items-center">
+                        <i class="fas fa-star text-yellow-500 mr-3"></i>
+                        Evaluation Criteria
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Evaluation will be based on <strong>ICAO Language Proficiency Rating Scale</strong>, assessing the following areas:
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Pronunciation
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Structure
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Vocabulary
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Fluency
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Comprehension
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs border flex items-center gap-2">
+                            <i class="fas fa-check-circle text-blue-500"></i> Interactions
+                        </div>
+                    </div>
+                    <p class="mt-8 text-xs text-red-600 font-bold bg-red-50 p-3 rounded border border-red-100 inline-block">
+                        * Minimum passing score: 70% with demonstrated operational competence in speaking.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 pt-16 pb-10 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <h4 class="text-white font-bold mb-6 flex items-center">
+                        <i class="fas fa-bookmark mr-3 text-blue-500"></i>
+                        References (APA Style)
+                    </h4>
+                    <ul class="text-[11px] space-y-3 leading-relaxed">
+                        <li>Breen, M. (2001). Syllabus design. In R. Carter & D. Nunan (Eds.), <em>The Cambridge guide to teaching English to speakers of other languages</em> (pp. 151-159). Cambridge University Press.</li>
+                        <li>Hutchinson, T., & Waters, A. (1987). <em>English for specific purposes</em>. Cambridge University Press.</li>
+                        <li>International Civil Aviation Organization. (2010). <em>Manual on the implementation of ICAO language proficiency requirements</em> (Doc 9835).</li>
+                        <li>International Maritime Organization. <em>Standard marine communication phrases</em>.</li>
+                    </ul>
+                </div>
+                <div class="md:text-right flex flex-col justify-end items-start md:items-end">
+                    <p class="text-white font-bold text-lg mb-1">Universidad Nacional Abierta y a Distancia</p>
+                    <p class="text-blue-400 font-bold mb-4">UNAD</p>
+                    <p class="text-sm max-w-sm">Este Syllabus ha sido creado de forma íntegra para fines educativos profesionales en las áreas de navegación y aviación
+By: Yuliana Muñoz- Student teacher.</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-widest gap-4">
+                <p>&copy; 2026 EAMO Program - Official Document</p>
+                <div class="flex gap-6">
+                    <span>Aviation safety</span>
+                    <span>Maritime Security</span>
+                    <span>ESP Training</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active classes from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-700', 'border-b-4', 'border-blue-700');
+                btn.classList.add('text-slate-500');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active style to current button
+            event.currentTarget.classList.remove('text-slate-500');
+            event.currentTarget.classList.add('text-blue-700', 'border-b-4', 'border-blue-700');
+
+            // Scroll if mobile
+            if (window.innerWidth < 768) {
+                window.scrollTo({
+                    top: 350,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
